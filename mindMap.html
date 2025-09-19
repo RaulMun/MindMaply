@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMaply - Create Mind Maps</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <i class="fas fa-project-diagram"></i>
+          <span>MindMaply</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>Tools</h3>
+          <div class="tool-buttons">
+            <button class="tool-btn" id="addNodeBtn">
+              <i class="fas fa-plus"></i>
+              Add Node
+            </button>
+            <button class="tool-btn" id="connectBtn">
+              <i class="fas fa-link"></i>
+              Connect
+            </button>
+            <button class="tool-btn" id="deleteBtn">
+              <i class="fas fa-trash"></i>
+              Delete
+            </button>
+            <button class="tool-btn" id="downloadBtn">
+              <i class="fas fa-download"></i>
+              Download
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Templates</h3>
+          <div class="templates">
+            <div class="template-item" data-template="basic">
+              <div class="template-preview basic-template"></div>
+              <span>Basic Map</span>
+            </div>
+            <div class="template-item" data-template="project">
+              <div class="template-preview project-template"></div>
+              <span>Project Planning</span>
+            </div>
+            <div class="template-item" data-template="brainstorm">
+              <div class="template-preview brainstorm-template"></div>
+              <span>Brainstorming</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Canvas Area -->
+      <main class="canvas-container">
+        <div class="canvas" id="mindmapCanvas">
+          <div class="canvas-placeholder">
+            <i class="fas fa-project-diagram"></i>
+            <p>Click "Add Node" to start creating your mind map</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Node Context Menu -->
+    <div class="context-menu" id="contextMenu">
+      <div class="context-item" data-action="edit">
+        <i class="fas fa-edit"></i>
+        Edit Text
+      </div>
+      <div class="context-item" data-action="delete">
+        <i class="fas fa-trash"></i>
+        Delete Node
+      </div>
+      <div class="context-item" data-action="add-child">
+        <i class="fas fa-plus"></i>
+        Add Child
+      </div>
+    </div>
+
+    <!-- Text Editor Modal -->
+    <div class="modal" id="textEditorModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Node Text</h3>
+          <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <textarea id="nodeText" placeholder="Enter node text..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelEdit">Cancel</button>
+          <button class="btn btn-primary" id="saveEdit">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

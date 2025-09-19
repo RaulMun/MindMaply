@@ -1,121 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MindMaply - Create Mind Maps</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMaply - Modern Mind Mapping Tool</title>
+  <link rel="stylesheet" href="landing.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
+
 <body>
-    <div class="app-container">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-left">
-                <div class="logo">
-                    <i class="fas fa-project-diagram"></i>
-                    <span>MindMaply</span>
-                </div>
-            </div>
-            <div class="header-right">
-                <nav class="nav-links">
-                    <a href="#" class="nav-link">Home</a>
-                    <a href="#" class="nav-link">My Maps</a>
-                    <a href="#" class="nav-link">Login</a>
-                </nav>
-            </div>
-        </header>
-
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Sidebar -->
-            <aside class="sidebar">
-                <div class="sidebar-section">
-                    <h3>Tools</h3>
-                    <div class="tool-buttons">
-                        <button class="tool-btn" id="addNodeBtn">
-                            <i class="fas fa-plus"></i>
-                            Add Node
-                        </button>
-                        <button class="tool-btn" id="connectBtn">
-                            <i class="fas fa-link"></i>
-                            Connect
-                        </button>
-                        <button class="tool-btn" id="deleteBtn">
-                            <i class="fas fa-trash"></i>
-                            Delete
-                        </button>
-                        <button class="tool-btn" id="downloadBtn">
-                            <i class="fas fa-download"></i>
-                            Download
-                        </button>
-                    </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <h3>Templates</h3>
-                    <div class="templates">
-                        <div class="template-item" data-template="basic">
-                            <div class="template-preview basic-template"></div>
-                            <span>Basic Map</span>
-                        </div>
-                        <div class="template-item" data-template="project">
-                            <div class="template-preview project-template"></div>
-                            <span>Project Planning</span>
-                        </div>
-                        <div class="template-item" data-template="brainstorm">
-                            <div class="template-preview brainstorm-template"></div>
-                            <span>Brainstorming</span>
-                        </div>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- Canvas Area -->
-            <main class="canvas-container">
-                <div class="canvas" id="mindmapCanvas">
-                    <div class="canvas-placeholder">
-                        <i class="fas fa-project-diagram"></i>
-                        <p>Click "Add Node" to start creating your mind map</p>
-                    </div>
-                </div>
-            </main>
-        </div>
-
-        <!-- Node Context Menu -->
-        <div class="context-menu" id="contextMenu">
-            <div class="context-item" data-action="edit">
-                <i class="fas fa-edit"></i>
-                Edit Text
-            </div>
-            <div class="context-item" data-action="delete">
-                <i class="fas fa-trash"></i>
-                Delete Node
-            </div>
-            <div class="context-item" data-action="add-child">
-                <i class="fas fa-plus"></i>
-                Add Child
-            </div>
-        </div>
-
-        <!-- Text Editor Modal -->
-        <div class="modal" id="textEditorModal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>Edit Node Text</h3>
-                    <button class="close-btn" id="closeModal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <textarea id="nodeText" placeholder="Enter node text..."></textarea>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" id="cancelEdit">Cancel</button>
-                    <button class="btn btn-primary" id="saveEdit">Save</button>
-                </div>
-            </div>
-        </div>
+  <!-- Header (matching the main app structure) -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <i class="fas fa-project-diagram"></i>
+        <span>MindMaply</span>
+      </div>
     </div>
+    <div class="header-right">
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="mindMap.html" class="nav-link try-btn">Try Now</a>
+      </nav>
+    </div>
+  </header>
 
-    <script src="script.js"></script>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Transform Your Ideas Into Clear Mind Maps</h1>
+      <p>The perfect tool for students and educators to visualize concepts, organize thoughts, and enhance learning</p>
+      <div class="hero-buttons">
+        <a href="index.html" class="cta-button">Start Mapping Free</a>
+        <a href="#features" class="secondary-button">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <h2>Why Choose MindMaply?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="fas fa-magic"></i>
+        <h3>Easy to Use</h3>
+        <p>Intuitive interface designed for students and teachers - no learning curve required</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-shapes"></i>
+        <h3>Ready Templates</h3>
+        <p>Start quickly with templates for essays, projects, and class notes</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-cloud"></i>
+        <h3>Cloud Save</h3>
+        <p>Access your mind maps from any device, anytime</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-users"></i>
+        <h3>Collaboration</h3>
+        <p>Work together with classmates and teachers in real-time</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing">
+    <h2>Choose Your Plan</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>Free</h3>
+          <p class="price">$0<span>/month</span></p>
+        </div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Basic mind mapping tools</li>
+          <li><i class="fas fa-check"></i> 3 templates included</li>
+          <li><i class="fas fa-check"></i> Save up to 5 mind maps</li>
+          <li><i class="fas fa-check"></i> Export as PNG</li>
+        </ul>
+        <a href="index.html" class="pricing-button">Get Started</a>
+      </div>
+
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="pricing-header">
+          <h3>Student Pro</h3>
+          <p class="price">$5<span>/month</span></p>
+        </div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> All Free features</li>
+          <li><i class="fas fa-check"></i> Unlimited mind maps</li>
+          <li><i class="fas fa-check"></i> All templates included</li>
+          <li><i class="fas fa-check"></i> Real-time collaboration</li>
+          <li><i class="fas fa-check"></i> Cloud storage</li>
+          <li><i class="fas fa-check"></i> Export as PDF/PNG/SVG</li>
+        </ul>
+        <a href="index.html" class="pricing-button">Start Free Trial</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-header">
+          <h3>Institution</h3>
+          <p class="price">$12<span>/user/month</span></p>
+        </div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> All Pro features</li>
+          <li><i class="fas fa-check"></i> Admin dashboard</li>
+          <li><i class="fas fa-check"></i> User management</li>
+          <li><i class="fas fa-check"></i> Advanced security</li>
+          <li><i class="fas fa-check"></i> Priority support</li>
+          <li><i class="fas fa-check"></i> Custom branding</li>
+        </ul>
+        <a href="#contact" class="pricing-button">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="team">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="developer1.jpg" alt="Developer 1">
+        <h3>Raul Muñiz</h3>
+        <p>Lead Developer</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="developer2.jpg" alt="Developer 2">
+        <h3>Manuel Ruiz</h3>
+        <p>UI/UX Designer</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="developer3.jpg" alt="Developer 3">
+        <h3>Jose Sanchez</h3>
+        <p>Full-Stack Developer</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>MindMaply</h4>
+        <p>Making mind mapping easy and accessible for everyone.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 MindMaply. All rights reserved.</p>
+    </div>
+  </footer>
 </body>
+
 </html>
